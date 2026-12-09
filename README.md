@@ -88,6 +88,18 @@ The same `programs.<app>.{enable,package,enableDesktopEntry}` and
 `programs.crafts.enable` exist for home-manager via `homeModules.crafts`
 (`homeModules.default` merges both modules).
 
+> **nixpkgs ships some of these apps now** (as of 2026: photocraft, cadcraft,
+> filmcraft, gridcraft, lightcraft, pdfcraft, soundcraft, vectorcraft, wordcraft)
+> built from source. Those recipes are *single output* — the menu assets are in
+> `$out/share`, there is no `desktop` attribute. So `programs.<app>.package`
+> defaults to **this flake's pinned release build**, not `pkgs.<app>`, even when
+> nixpkgs has the name: `pkgs.<app>.desktop` would be missing. nixpkgs' attribute
+> is used only when it is shaped like ours (i.e. `craft.overlays.default` is
+> applied) or when this flake publishes no asset for the system. If you do point
+> `package` at a single-output build, the module installs the binary and warns
+> instead of failing; silence it with `enableDesktopEntry = false` (nixpkgs' build
+> already carries the assets) or with this flake's package.
+
 **Overlay only**, if you would rather not use a module:
 
 ```nix

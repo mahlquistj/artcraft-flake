@@ -303,6 +303,11 @@
             craftPackages = craft;
             module = self.nixosModules.default;
           };
+
+          # nixpkgs ships craft apps as single-output source builds now, which used
+          # to break `programs.<app>.enable` here (`attribute 'desktop' missing`).
+          # Eval-only: the option default, packagesOf and the new warning.
+          module-shadowing = pkgs.callPackage ./tests/module-shadowing.nix { };
         }
         // smokes
         // assetChecks
