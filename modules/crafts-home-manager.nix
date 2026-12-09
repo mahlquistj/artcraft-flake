@@ -29,6 +29,7 @@ in
     {
       home.packages = installPackages;
       assertions = craft.unsupportedAssertions enabled;
+      warnings = craft.desktopEntryWarnings enabled;
     }
 
     (lib.mkIf anyEnabled {

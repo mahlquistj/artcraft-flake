@@ -30,6 +30,7 @@ in
     {
       environment.systemPackages = installPackages;
       assertions = craft.unsupportedAssertions enabled;
+      warnings = craft.desktopEntryWarnings enabled;
     }
 
     # The apps start fine without a portal and fail only when the user presses

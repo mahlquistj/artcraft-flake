@@ -107,9 +107,11 @@ in
     photocraftBinary = has "photocraft";
     photocraftDesktopOff = !(hasDesktop "photocraft");
     cadcraftOff = !(has "cadcraft");
-    # 11 apps on (12 minus cadcraft) → 11 binary outputs, plus 10 desktop
-    # outputs (photocraft's is off) = 21 store paths in the user environment.
-    installedCount = builtins.length installed == 21;
+    # Two overrides above take store paths away: cadcraft is off (binary *and*
+    # desktop output, so -2) and photocraft's desktop output is off (-1). Counting
+    # from craftNames instead of hard-coding a total keeps this honest when a pin
+    # lands; a stale 21 had quietly gone false at the 13th product.
+    installedCount = builtins.length installed == 2 * builtins.length craftNames - 3;
     # The portal reminder fires because xdg.portal.enable is left false here.
     portalWarn = lib.any (
       w: lib.hasInfix "xdg-desktop-portal" w && lib.hasInfix "The Craft apps" w
